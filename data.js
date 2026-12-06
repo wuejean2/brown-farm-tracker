@@ -88,14 +88,16 @@
       name: '台灣路邊攤',
       unlockLevel: 37,
       icon: '🍢',
+      image: 'assets/taiwan_stall_icon.png',
       category: '初階餐飲',
       color: '#F97316',
       products: [
-        { id: 'stinky_tofu', name: '臭豆腐', icon: '🍱' },
-        { id: 'pepper_bun', name: '胡椒餅', icon: '🥐' },
-        { id: 'meatball', name: '肉圓', icon: '🥟' },
-        { id: 'zongzi', name: '粽子', icon: '🍙' },
-        { id: 'rice_cake', name: '年糕', icon: '🍡' }
+        { id: 'stinky_tofu', name: '臭豆腐', icon: '🍱', image: 'assets/tw_stinky_tofu_icon.png' },
+        { id: 'rice_cake', name: '年糕', icon: '🍡', image: 'assets/tw_rice_cake_icon.png' },
+        { id: 'mooncake', name: '月餅', icon: '🥮', image: 'assets/tw_mooncake_icon.png' },
+        { id: 'zongzi', name: '粽子', icon: '🍙', image: 'assets/tw_zongzi_icon.png' },
+        { id: 'pepper_bun', name: '胡椒餅', icon: '🥐', image: 'assets/tw_pepper_bun_icon.png' },
+        { id: 'cheese_potato', name: '起司馬鈴薯', icon: '🥔', image: 'assets/tw_cheese_potato_icon.png' }
       ]
     },
     {

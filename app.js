@@ -118,6 +118,16 @@
             }
             return ep;
           });
+          // 若預設清單有新增產品（例如台灣路邊攤的月餅、起司馬鈴薯），自動補齊進去
+          var existingProdNames = {};
+          existing.products.forEach(function (ep) {
+            existingProdNames[ep.name] = true;
+          });
+          (def.products || []).forEach(function (dp) {
+            if (!existingProdNames[dp.name]) {
+              existing.products.push(cloneDeep(dp));
+            }
+          });
         }
         result.push(existing);
         delete byId[def.id];
