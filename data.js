@@ -1,6 +1,6 @@
 /**
  * LINE 熊大農場 (LINE Brown Farm) 生產設備與產品預設資料庫
- * 優先使用 assets/ 目錄下的遊戲內部圖示，未收錄項目則使用 Emoji 顯示。
+ * 全面使用 assets/ 目錄下的遊戲內部圖示，少數未收錄之近期更新品項以 Emoji 作為備援。
  */
 (function (global) {
   'use strict';
@@ -9,7 +9,7 @@
     {
       id: 'feed_maker',
       name: '飼料製造機',
-      unlockLevel: 2,
+      unlockLevel: 3,
       icon: '🌾',
       image: 'assets/feed_mill_icon.png',
       category: '基礎加工',
@@ -17,14 +17,13 @@
       products: [
         { id: 'chicken_feed', name: '雞飼料', icon: '🐔', image: 'assets/chicken_feed_icon.png' },
         { id: 'cow_feed', name: '牛飼料', icon: '🐮', image: 'assets/cow_feed_icon.png' },
-        { id: 'pig_feed', name: '豬飼料', icon: '🐷', image: 'assets/pig_feed_icon.png' },
-        { id: 'sheep_feed', name: '羊飼料', icon: '🐑' }
+        { id: 'pig_feed', name: '豬飼料', icon: '🐷', image: 'assets/pig_feed_icon.png' }
       ]
     },
     {
       id: 'bakery',
       name: '麵包坊',
-      unlockLevel: 3,
+      unlockLevel: 2,
       icon: '🥐',
       image: 'assets/bakery_icon.png',
       category: '基礎加工',
@@ -36,22 +35,7 @@
         { id: 'donut', name: '甜甜圈', icon: '🍩', image: 'assets/doughnut_icon.png' },
         { id: 'croquette', name: '可樂餅', icon: '🥔', image: 'assets/croquette_icon.png' },
         { id: 'panini', name: '帕尼尼', icon: '🥪', image: 'assets/panini_icon.png' },
-        { id: 'macaron', name: '馬卡龍', icon: '🍪', image: 'assets/macaroon_icon.png' },
-        { id: 'castella', name: '蜂蜜蛋糕', icon: '🍯' },
-        { id: 'waffle', name: '比利時鬆餅', icon: '🧇' }
-      ]
-    },
-    {
-      id: 'sugar_mill',
-      name: '製糖機',
-      unlockLevel: 5,
-      icon: '🍬',
-      image: 'assets/sugar_pot_icon.png',
-      category: '基礎加工',
-      color: '#EC4899',
-      products: [
-        { id: 'sugar', name: '砂糖', icon: '🧂', image: 'assets/sugar_icon.png' },
-        { id: 'syrup', name: '糖漿', icon: '🍯', image: 'assets/syrup_icon.png' }
+        { id: 'macaron', name: '馬卡龍', icon: '🍪', image: 'assets/macaroon_icon.png' }
       ]
     },
     {
@@ -66,6 +50,19 @@
         { id: 'cream', name: '鮮奶油', icon: '🥛', image: 'assets/cream_icon.png' },
         { id: 'butter', name: '奶油', icon: '🧈', image: 'assets/butter_icon.png' },
         { id: 'cheese', name: '乳酪', icon: '🧀', image: 'assets/cheese_icon.png' }
+      ]
+    },
+    {
+      id: 'sugar_mill',
+      name: '製糖機',
+      unlockLevel: 8,
+      icon: '🍬',
+      image: 'assets/sugar_pot_icon.png',
+      category: '基礎加工',
+      color: '#EC4899',
+      products: [
+        { id: 'sugar', name: '砂糖', icon: '🧂', image: 'assets/sugar_icon.png' },
+        { id: 'syrup', name: '糖漿', icon: '🍯', image: 'assets/syrup_icon.png' }
       ]
     },
     {
@@ -84,20 +81,20 @@
       ]
     },
     {
-      id: 'taiwan_stall',
-      name: '台灣路邊攤',
-      unlockLevel: 37,
-      icon: '🍢',
-      image: 'assets/taiwan_stall_icon.png',
-      category: '初階餐飲',
-      color: '#F97316',
+      id: 'crepe_shop',
+      name: '可麗餅屋',
+      unlockLevel: 14,
+      icon: '🥞',
+      image: 'assets/crepe_shop_icon.png',
+      category: '甜點飲品',
+      color: '#F43F5E',
       products: [
-        { id: 'stinky_tofu', name: '臭豆腐', icon: '🍱', image: 'assets/tw_stinky_tofu_icon.png' },
-        { id: 'rice_cake', name: '年糕', icon: '🍡', image: 'assets/tw_rice_cake_icon.png' },
-        { id: 'mooncake', name: '月餅', icon: '🥮', image: 'assets/tw_mooncake_icon.png' },
-        { id: 'zongzi', name: '粽子', icon: '🍙', image: 'assets/tw_zongzi_icon.png' },
-        { id: 'pepper_bun', name: '胡椒餅', icon: '🥐', image: 'assets/tw_pepper_bun_icon.png' },
-        { id: 'cheese_potato', name: '起司馬鈴薯', icon: '🥔', image: 'assets/tw_cheese_potato_icon.png' }
+        { id: 'crepe', name: '可麗餅', icon: '🥞', image: 'assets/crepe_icon.png' },
+        { id: 'apple_crepe', name: '蘋果肉桂可麗餅', icon: '🍎', image: 'assets/cinnamon_crepe_icon.png' },
+        { id: 'bacon_crepe', name: '培根可麗餅', icon: '🥓', image: 'assets/bacon_crepe_icon.png' },
+        { id: 'choco_crepe', name: '巧克力可麗餅', icon: '🍫', image: 'assets/cream_chocolate_crepe_icon.png' },
+        { id: 'strawberry_crepe', name: '草莓可麗餅', icon: '🍓', image: 'assets/cream_strawberry_crepe_icon.png' },
+        { id: 'strawberry_ice_crepe', name: '草莓冰淇淋可麗餅', icon: '🍨', image: 'assets/cream_strawberry_icecream_crepe_icon.png' }
       ]
     },
     {
@@ -116,51 +113,66 @@
       ]
     },
     {
-      id: 'crepe_shop',
-      name: '可麗餅屋',
-      unlockLevel: 20,
-      icon: '🥞',
-      image: 'assets/crepe_shop_icon.png',
-      category: '甜點飲品',
-      color: '#F43F5E',
-      products: [
-        { id: 'crepe', name: '可麗餅', icon: '🥞', image: 'assets/crepe_icon.png' },
-        { id: 'apple_crepe', name: '蘋果肉桂可麗餅', icon: '🍎', image: 'assets/cinnamon_crepe_icon.png' },
-        { id: 'bacon_crepe', name: '培根可麗餅', icon: '🥓', image: 'assets/bacon_crepe_icon.png' },
-        { id: 'choco_crepe', name: '巧克力可麗餅', icon: '🍫', image: 'assets/cream_chocolate_crepe_icon.png' },
-        { id: 'strawberry_crepe', name: '草莓可麗餅', icon: '🍓', image: 'assets/cream_strawberry_crepe_icon.png' },
-        { id: 'strawberry_ice_crepe', name: '草莓冰淇淋可麗餅', icon: '🍨', image: 'assets/cream_strawberry_icecream_crepe_icon.png' }
-      ]
-    },
-    {
       id: 'cafe',
       name: '咖啡館',
-      unlockLevel: 22,
+      unlockLevel: 19,
       icon: '☕',
       image: 'assets/coffee_shop_icon.png',
       category: '甜點飲品',
       color: '#78350F',
       products: [
-        { id: 'espresso', name: '濃縮咖啡', icon: '☕' },
-        { id: 'latte', name: '拿鐵咖啡', icon: '🥛' },
-        { id: 'hot_cocoa', name: '熱可可', icon: '🍫' },
-        { id: 'vienna_coffee', name: '維也納咖啡', icon: '🧋' }
+        { id: 'espresso', name: '濃縮咖啡', icon: '☕', image: 'assets/gdoc_espresso.png' },
+        { id: 'latte', name: '拿鐵咖啡', icon: '🥛', image: 'assets/gdoc_latte.png' },
+        { id: 'hot_cocoa', name: '熱可可', icon: '🍫', image: 'assets/gdoc_hot_cocoa.png' },
+        { id: 'vienna_coffee', name: '維也納咖啡', icon: '🧋', image: 'assets/gdoc_vienna_coffee.png' },
+        { id: 'affogato', name: '冰淇淋咖啡', icon: '🍨', image: 'assets/gdoc_affogato.png' }
       ]
     },
     {
       id: 'cake_shop',
       name: '蛋糕店',
-      unlockLevel: 24,
+      unlockLevel: 21,
       icon: '🎂',
       image: 'assets/cake_bakery_icon.png',
       category: '甜點飲品',
       color: '#DB2777',
       products: [
-        { id: 'cream_cake', name: '鮮奶油蛋糕', icon: '🍰' },
-        { id: 'roll_cake', name: '瑞士卷', icon: '🍥' },
-        { id: 'choco_cake', name: '巧克力蛋糕', icon: '🍫' },
-        { id: 'strawberry_cake', name: '草莓蛋糕', icon: '🍓' },
-        { id: 'cheese_cake', name: '輕乳酪蛋糕', icon: '🎂' }
+        { id: 'cream_cake', name: '鮮奶油蛋糕', icon: '🍰', image: 'assets/gdoc_cream_cake.png' },
+        { id: 'roll_cake', name: '瑞士卷', icon: '🍥', image: 'assets/gdoc_roll_cake.png' },
+        { id: 'choco_cake', name: '巧克力蛋糕', icon: '🍫', image: 'assets/gdoc_choco_cake.png' },
+        { id: 'strawberry_cake', name: '草莓蛋糕', icon: '🍓', image: 'assets/gdoc_strawberry_cake.png' },
+        { id: 'cheese_cake', name: '輕乳酪蛋糕', icon: '🎂', image: 'assets/gdoc_cheese_cake.png' },
+        { id: 'fruit_tart', name: '水果塔', icon: '🥧', image: 'assets/gdoc_fruit_tart.png' }
+      ]
+    },
+    {
+      id: 'fisher_house',
+      name: '釣夫的家',
+      unlockLevel: 22,
+      icon: '🎣',
+      image: 'assets/fisher_house_icon.png',
+      category: '基礎加工',
+      color: '#0284C7',
+      products: [
+        { id: 'bait_normal', name: '一般魚餌', icon: '🪱', image: 'assets/bait_1_icon.png' },
+        { id: 'bait_fine', name: '上等魚餌', icon: '🦐', image: 'assets/bait_2_icon.png' },
+        { id: 'bait_rich', name: '極品魚餌', icon: '🐟', image: 'assets/bait_3_icon.png' }
+      ]
+    },
+    {
+      id: 'smelter',
+      name: '高爐',
+      unlockLevel: 24,
+      icon: '🔥',
+      image: 'assets/furnace_icon.png',
+      category: '工藝精品',
+      color: '#64748B',
+      products: [
+        { id: 'brick', name: '磚塊', icon: '🧱', image: 'assets/gdoc_brick.png' },
+        { id: 'silver_bar', name: '銀錠', icon: '🪙', image: 'assets/gdoc_silver_bar.png' },
+        { id: 'gold_bar', name: '金錠', icon: '🥇', image: 'assets/gdoc_gold_bar.png' },
+        { id: 'ruby', name: '紅寶石', icon: '♦️', image: 'assets/gdoc_ruby.png' },
+        { id: 'sapphire', name: '藍寶石', icon: '💎', image: 'assets/gdoc_sapphire.png' }
       ]
     },
     {
@@ -172,25 +184,25 @@
       category: '甜點飲品',
       color: '#F97316',
       products: [
-        { id: 'apple_juice', name: '蘋果汁', icon: '🍎' },
-        { id: 'carrot_juice', name: '胡蘿蔔汁', icon: '🥕' },
-        { id: 'tomato_juice', name: '蕃茄汁', icon: '🍅' },
-        { id: 'strawberry_juice', name: '草莓汁', icon: '🍓' },
-        { id: 'grape_juice', name: '葡萄汁', icon: '🍇' },
-        { id: 'mixed_juice', name: '綜合果汁', icon: '🍹' }
+        { id: 'apple_juice', name: '蘋果汁', icon: '🍎', image: 'assets/gdoc_apple_juice.png' },
+        { id: 'strawberry_juice', name: '草莓汁', icon: '🍓', image: 'assets/gdoc_strawberry_juice.png' },
+        { id: 'carrot_juice', name: '胡蘿蔔汁', icon: '🥕', image: 'assets/gdoc_carrot_juice.png' },
+        { id: 'tomato_juice', name: '蕃茄汁', icon: '🍅', image: 'assets/gdoc_tomato_juice.png' },
+        { id: 'grape_juice', name: '葡萄汁', icon: '🍇', image: 'assets/gdoc_grape_juice.png' },
+        { id: 'mixed_juice', name: '綜合果汁', icon: '🍹', image: 'assets/gdoc_mixed_juice.png' }
       ]
     },
     {
       id: 'sauce_shop',
       name: '醬料店',
-      unlockLevel: 27,
+      unlockLevel: 28,
       icon: '🫙',
       image: 'assets/sauce_maker_icon.png',
       category: '基礎加工',
       color: '#92400E',
       products: [
-        { id: 'soy_sauce', name: '醬油', icon: '🍾' },
-        { id: 'miso', name: '味噌', icon: '🥣' },
+        { id: 'soy_sauce', name: '醬油', icon: '🍾', image: 'assets/gdoc_soy_sauce.png' },
+        { id: 'miso', name: '味噌', icon: '🥣', image: 'assets/gdoc_miso.png' },
         { id: 'mayonnaise', name: '美乃滋', icon: '🥚' },
         { id: 'chili_sauce', name: '辣椒醬', icon: '🌶️' }
       ]
@@ -220,25 +232,11 @@
       category: '各國料理',
       color: '#B91C1C',
       products: [
-        { id: 'fried_rice', name: '炒飯', icon: '🍚' },
-        { id: 'tantanmen', name: '豆腐擔擔麵', icon: '🍜' },
-        { id: 'chili_shrimp', name: '辣炒蝦仁', icon: '🍤' },
-        { id: 'cold_noodles', name: '中華涼麵', icon: '🥢' },
-        { id: 'dumplings', name: '餃子', icon: '🥟' }
-      ]
-    },
-    {
-      id: 'fisher_house',
-      name: '釣夫的家',
-      unlockLevel: 30,
-      icon: '🎣',
-      image: 'assets/fisher_house_icon.png',
-      category: '基礎加工',
-      color: '#0284C7',
-      products: [
-        { id: 'bait_normal', name: '一般魚餌', icon: '🪱', image: 'assets/bait_1_icon.png' },
-        { id: 'bait_fine', name: '上等魚餌', icon: '🦐', image: 'assets/bait_2_icon.png' },
-        { id: 'bait_rich', name: '極品魚餌', icon: '🐟', image: 'assets/bait_3_icon.png' }
+        { id: 'fried_rice', name: '炒飯', icon: '🍚', image: 'assets/gdoc_fried_rice.png' },
+        { id: 'mapo_tofu', name: '麻婆豆腐', icon: '🍲', image: 'assets/gdoc_mapo_tofu.png' },
+        { id: 'tantanmen', name: '豆腐擔擔麵', icon: '🍜', image: 'assets/gdoc_tantanmen.png' },
+        { id: 'chili_shrimp', name: '辣炒蝦仁', icon: '🍤', image: 'assets/gdoc_chili_shrimp.png' },
+        { id: 'cold_noodles', name: '中華涼麵', icon: '🥢', image: 'assets/gdoc_cold_noodles.png' }
       ]
     },
     {
@@ -246,6 +244,7 @@
       name: '花店',
       unlockLevel: 30,
       icon: '💐',
+      image: 'assets/flower_shop_icon.png',
       category: '工藝精品',
       color: '#10B981',
       products: [
@@ -263,27 +262,10 @@
       category: '各國料理',
       color: '#D97706',
       products: [
-        { id: 'soy_ramen', name: '醬油拉麵', icon: '🍜' },
-        { id: 'miso_ramen', name: '味噌拉麵', icon: '🍲' },
-        { id: 'tonkotsu_ramen', name: '豚骨拉麵', icon: '🍥' },
-        { id: 'clam_ramen', name: '貝類高湯拉麵', icon: '🦪' }
-      ]
-    },
-    {
-      id: 'smelter',
-      name: '高爐',
-      unlockLevel: 32,
-      icon: '🔥',
-      image: 'assets/furnace_icon.png',
-      category: '工藝精品',
-      color: '#64748B',
-      products: [
-        { id: 'brick', name: '磚塊', icon: '🧱' },
-        { id: 'silver_bar', name: '銀錠', icon: '🪙' },
-        { id: 'gold_bar', name: '金錠', icon: '🥇' },
-        { id: 'platinum_bar', name: '白金錠', icon: '⬜' },
-        { id: 'ruby', name: '紅寶石', icon: '♦️' },
-        { id: 'sapphire', name: '藍寶石', icon: '💎' }
+        { id: 'soy_ramen', name: '醬油拉麵', icon: '🍜', image: 'assets/gdoc_soy_ramen.png' },
+        { id: 'miso_ramen', name: '味噌拉麵', icon: '🍲', image: 'assets/gdoc_miso_ramen.png' },
+        { id: 'tonkotsu_ramen', name: '豚骨拉麵', icon: '🍥', image: 'assets/gdoc_tonkotsu_ramen.png' },
+        { id: 'gyoza', name: '煎餃', icon: '🥟', image: 'assets/gdoc_gyoza.png' }
       ]
     },
     {
@@ -295,10 +277,29 @@
       category: '各國料理',
       color: '#B45309',
       products: [
-        { id: 'seafood_don', name: '海鮮蓋飯', icon: '🦐' },
-        { id: 'oyakodon', name: '親子丼', icon: '🍗' },
-        { id: 'katsudon', name: '豬排丼', icon: '🍛' },
-        { id: 'mayo_chashu_don', name: '美乃滋叉燒蓋飯', icon: '🥓' }
+        { id: 'pork_don', name: '豬肉蓋飯', icon: '🥩', image: 'assets/gdoc_pork_don.png' },
+        { id: 'katsudon', name: '豬排丼', icon: '🍛', image: 'assets/gdoc_katsudon.png' },
+        { id: 'tendon', name: '炸蝦蓋飯', icon: '🍤', image: 'assets/gdoc_tendon.png' },
+        { id: 'eel_don', name: '鰻魚蓋飯', icon: '🐟', image: 'assets/gdoc_eel_don.png' },
+        { id: 'tuna_don', name: '鮪魚蓋飯', icon: '🍣', image: 'assets/gdoc_tuna_don.png' },
+        { id: 'seafood_don', name: '海鮮蓋飯', icon: '🦐', image: 'assets/gdoc_seafood_don.png' }
+      ]
+    },
+    {
+      id: 'taiwan_stall',
+      name: '台灣路邊攤',
+      unlockLevel: 37,
+      icon: '🍢',
+      image: 'assets/taiwan_stall_icon.png',
+      category: '初階餐飲',
+      color: '#F97316',
+      products: [
+        { id: 'stinky_tofu', name: '臭豆腐', icon: '🍱', image: 'assets/tw_stinky_tofu_icon.png' },
+        { id: 'rice_cake', name: '年糕', icon: '🍡', image: 'assets/tw_rice_cake_icon.png' },
+        { id: 'mooncake', name: '月餅', icon: '🥮', image: 'assets/tw_mooncake_icon.png' },
+        { id: 'zongzi', name: '粽子', icon: '🍙', image: 'assets/tw_zongzi_icon.png' },
+        { id: 'pepper_bun', name: '胡椒餅', icon: '🥐', image: 'assets/tw_pepper_bun_icon.png' },
+        { id: 'cheese_potato', name: '起司馬鈴薯', icon: '🥔', image: 'assets/tw_cheese_potato_icon.png' }
       ]
     },
     {
@@ -310,10 +311,10 @@
       category: '工藝精品',
       color: '#7C3AED',
       products: [
-        { id: 'ring', name: '戒指', icon: '💍' },
-        { id: 'necklace', name: '項鍊', icon: '📿' },
-        { id: 'earrings', name: '耳環', icon: '✨' },
-        { id: 'tiara', name: '藍寶石頭冠', icon: '👑' }
+        { id: 'necklace', name: '項鍊', icon: '📿', image: 'assets/gdoc_necklace.png' },
+        { id: 'earrings', name: '耳環', icon: '✨', image: 'assets/gdoc_earrings.png' },
+        { id: 'ring', name: '戒指', icon: '💍', image: 'assets/gdoc_ruby_ring.png' },
+        { id: 'tiara', name: '藍寶石頭冠', icon: '👑', image: 'assets/gdoc_tiara.png' }
       ]
     },
     {
@@ -325,11 +326,12 @@
       category: '甜點飲品',
       color: '#059669',
       products: [
-        { id: 'dorayaki', name: '銅鑼燒', icon: '🥞' },
-        { id: 'yokan', name: '水羊羹', icon: '🍮' },
-        { id: 'dango', name: '糯米糰子', icon: '🍡' },
-        { id: 'anmitsu', name: '餡蜜', icon: '🍧' },
-        { id: 'daifuku', name: '草莓大福', icon: '🍓' }
+        { id: 'daifuku', name: '草莓大福', icon: '🍓', image: 'assets/gdoc_daifuku.png' },
+        { id: 'yokan', name: '水羊羹', icon: '🍮', image: 'assets/gdoc_yokan.png' },
+        { id: 'oshiruko', name: '紅豆湯', icon: '🥣', image: 'assets/gdoc_oshiruko.png' },
+        { id: 'dorayaki', name: '銅鑼燒', icon: '🥞', image: 'assets/gdoc_dorayaki.png' },
+        { id: 'taiyaki', name: '鯛魚燒', icon: '🐟', image: 'assets/gdoc_taiyaki.png' },
+        { id: 'dango', name: '糯米糰子', icon: '🍡', image: 'assets/gdoc_dango.png' }
       ]
     },
     {
@@ -341,11 +343,9 @@
       category: '各國料理',
       color: '#991B1B',
       products: [
-        { id: 'okonomiyaki', name: '大阪燒', icon: '🥞' },
-        { id: 'salmon_steak', name: '鮭魚排', icon: '🐟' },
-        { id: 'beef_steak', name: '牛排', icon: '🥩' },
-        { id: 'tonpeiyaki', name: '豚平燒', icon: '🍳' },
-        { id: 'grilled_clams', name: '鐵板烤蛤蜊', icon: '🦪' }
+        { id: 'yakisoba', name: '炒麵', icon: '🍝', image: 'assets/gdoc_yakisoba.png' },
+        { id: 'okonomiyaki', name: '大阪燒', icon: '🥞', image: 'assets/gdoc_okonomiyaki.png' },
+        { id: 'salmon_steak', name: '鮭魚排', icon: '🐟', image: 'assets/gdoc_salmon_steak.png' }
       ]
     },
     {
@@ -357,11 +357,12 @@
       category: '各國料理',
       color: '#15803D',
       products: [
-        { id: 'pizza', name: '披薩', icon: '🍕' },
-        { id: 'pasta', name: '奶油培根義大利麵', icon: '🍝' },
-        { id: 'gratin', name: '焗烤通心粉', icon: '🧀' },
-        { id: 'risotto', name: '番茄鮮蝦燉飯', icon: '🍲' },
-        { id: 'pumpkin_soup', name: '南瓜濃湯', icon: '🎃' }
+        { id: 'pizza', name: '披薩', icon: '🍕', image: 'assets/gdoc_pizza.png' },
+        { id: 'gratin', name: '義式焗飯', icon: '🧀', image: 'assets/gdoc_gratin.png' },
+        { id: 'pasta', name: '奶油培根義大利麵', icon: '🍝', image: 'assets/gdoc_pasta.png' },
+        { id: 'chili_pizza', name: '辣醬洋芋披薩', icon: '🌶️', image: 'assets/gdoc_chili_pizza.png' },
+        { id: 'risotto', name: '番茄鮮蝦燉飯', icon: '🍲', image: 'assets/gdoc_risotto.png' },
+        { id: 'lasagna', name: '千層麵', icon: '🧈', image: 'assets/gdoc_lasagna.png' }
       ]
     },
     {
@@ -373,10 +374,11 @@
       category: '各國料理',
       color: '#0284C7',
       products: [
-        { id: 'tuna_sushi', name: '鮪魚壽司', icon: '🍣' },
-        { id: 'salmon_sushi', name: '鮭魚壽司', icon: '🍣' },
-        { id: 'egg_sushi', name: '蛋壽司', icon: '🟨' },
-        { id: 'shrimp_sushi', name: '鮮蝦壽司', icon: '🍤' }
+        { id: 'shrimp_sushi', name: '鮮蝦壽司', icon: '🍤', image: 'assets/gdoc_shrimp_sushi.png' },
+        { id: 'eel_sushi', name: '鰻魚壽司', icon: '🐟', image: 'assets/gdoc_eel_sushi.png' },
+        { id: 'salmon_sushi', name: '鮭魚壽司', icon: '🍣', image: 'assets/gdoc_salmon_sushi.png' },
+        { id: 'tuna_sushi', name: '鮪魚壽司', icon: '🍣', image: 'assets/gdoc_tuna_sushi.png' },
+        { id: 'egg_sushi', name: '蛋壽司', icon: '🟨', image: 'assets/gdoc_egg_sushi.png' }
       ]
     },
     {
@@ -384,6 +386,7 @@
       name: '沙拉商店',
       unlockLevel: 63,
       icon: '🥗',
+      image: 'assets/salad_shop_icon.png',
       category: '各國料理',
       color: '#65A30D',
       products: [
