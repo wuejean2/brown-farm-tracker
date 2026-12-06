@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>熊大農場｜機器外地儲計算機（數量與順序追蹤）</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">🐻</div>
+        <div>
+          <h1>熊大農場・機器外地儲計算機</h1>
+          <p class="subtitle">追蹤各生產設備外未收進倉庫的產品「數量」與「領取順序 (FIFO)」</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="undoBtn" class="btn btn-secondary" type="button" disabled title="復原上一步操作">
+          ↩️ 復原 <span id="undoCount" class="badge-muted"></span>
+        </button>
+        <button id="manageMachinesBtn" class="btn btn-secondary" type="button">
+          ⚙️ 管理設備
+        </button>
+        <button id="exportImportBtn" class="btn btn-primary" type="button">
+          📋 匯出 / 備份
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- 總覽儀表板 -->
+    <section class="dashboard" aria-label="地儲統計總覽">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">未收進倉庫總數</div>
+          <div class="kpi-value" id="totalItemsCount">0</div>
+          <div class="kpi-hint" id="totalItemsHint">含貨倉類與飼料機產品</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">有堆疊產品的設備</div>
+          <div class="kpi-value" id="activeMachinesCount">0</div>
+          <div class="kpi-hint" id="enabledMachinesHint">目前啟用 0 台設備</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">產品品項種類</div>
+          <div class="kpi-value" id="distinctProductsCount">0</div>
+          <div class="kpi-hint">點擊下方品項可試算拿取順序</div>
+        </div>
+        <div class="kpi-card kpi-card-tip">
+          <div class="kpi-label">💡 遊戲收貨規則提示</div>
+          <div class="kpi-tip-text">
+            爆倉疊貨遵循 <strong>先進先出 (FIFO)</strong>：<strong>#1 最早做完</strong>，點擊設備時會從 #1 依序收進倉庫；點選下方佇列任一產品即可試算「需要預留幾格倉庫」。
+          </div>
+        </div>
+      </div>
+
+      <!-- 所有產品總計與所在位置 -->
+      <div class="summary-panel">
+        <div class="summary-header">
+          <div>
+            <h2>📦 未收進倉庫產品彙總（依數量排序）</h2>
+            <p class="section-desc">顯示目前所有機器外的產品總數量、所在設備與排隊順序；點擊品項可展開提取試算。</p>
+          </div>
+          <div class="summary-actions">
+            <label class="toggle-chip">
+              <input type="checkbox" id="excludeFeedCheckbox" />
+              <span>總數試算排除飼料製造機（糧倉）</span>
+            </label>
+          </div>
+        </div>
+        <div id="globalSummaryList" class="global-summary-list">
+          <div class="empty-inline">目前尚未記錄任何堆在設備外的產品，請在下方點擊各設備的產品按鈕開始新增。</div>
+        </div>
+        <div id="retrievalGuideBox" class="retrieval-guide hidden" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 篩選與操作控制列 -->
+    <section class="controls-bar" aria-label="篩選與顯示設定">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="搜尋設備或產品名稱（例如：奶油、製糖機、壽司）..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="controls-right">
+        <div class="batch-selector" role="group" aria-label="每次點擊加入數量">
+          <span class="control-label">每次加入：</span>
+          <button type="button" class="batch-btn active" data-batch="1">+1</button>
+          <button type="button" class="batch-btn" data-batch="3">+3</button>
+          <button type="button" class="batch-btn" data-batch="5">+5</button>
+        </div>
+
+        <button id="toggleDirectionBtn" class="btn btn-outline btn-sm" type="button" title="切換堆疊順序顯示方向">
+          順序方向：#1 在左 →
+        </button>
+      </div>
+    </section>
+
+    <nav class="category-tabs" id="categoryTabs" aria-label="設備分類篩選">
+      <!-- 由 app.js 動態產生 -->
+    </nav>
+
+    <!-- 設備卡片網格 -->
+    <section id="machinesGrid" class="machines-grid" aria-label="生產設備堆疊清單">
+      <!-- 由 app.js 動態渲染 -->
+    </section>
+  </main>
+
+  <!-- 管理設備 Modal -->
+  <div id="manageModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="manageModalTitle">
+    <div class="modal-backdrop" data-close-modal="manageModal"></div>
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3 id="manageModalTitle">⚙️ 管理生產設備與自訂項目</h3>
+        <button type="button" class="icon-close" data-close-modal="manageModal" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="custom-machine-form-card">
+          <h4>➕ 新增自訂設備（例如：第2台飼料機、新版活動店鋪）</h4>
+          <form id="addMachineForm" class="inline-form">
+            <input type="text" id="newMachineIcon" class="input-icon" value="🏪" maxlength="4" title="圖示 Emoji" aria-label="設備圖示" />
+            <input type="text" id="newMachineName" placeholder="設備名稱（如：麵包坊 #2）" required />
+            <input type="number" id="newMachineLevel" placeholder="等級" min="1" max="999" value="1" class="input-level" />
+            <input type="text" id="newMachineProducts" placeholder="預設產品，用逗號分隔（如：紅茶, 奶茶）" />
+            <button type="submit" class="btn btn-primary btn-sm">新增設備</button>
+          </form>
+        </div>
+
+        <div class="manage-list-header">
+          <h4>勾選顯示的設備（可隱藏尚未解鎖的店鋪）</h4>
+          <div class="manage-bulk-btns">
+            <button type="button" id="showAllMachinesBtn" class="btn btn-outline btn-xs">全部顯示</button>
+            <button type="button" id="hideEmptyMachinesBtn" class="btn btn-outline btn-xs">只顯示有堆貨</button>
+            <button type="button" id="resetDefaultsBtn" class="btn btn-danger-outline btn-xs">重設預設資料</button>
+          </div>
+        </div>
+        <div id="manageMachinesList" class="manage-machines-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新增自訂產品 Modal -->
+  <div id="addProductModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="addProductModalTitle">
+    <div class="modal-backdrop" data-close-modal="addProductModal"></div>
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3 id="addProductModalTitle">➕ 新增產品</h3>
+        <button type="button" class="icon-close" data-close-modal="addProductModal" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="addProductForm" class="stacked-form">
+          <input type="hidden" id="targetMachineId" />
+          <label>
+            產品圖示 (Emoji，未上傳圖片時使用)
+            <input type="text" id="newProductIcon" value="🍽️" maxlength="4" />
+          </label>
+          <label>
+            自訂產品圖片（選填，可上傳遊戲內截圖或 PNG 圖示）
+            <input type="file" id="newProductImageFile" accept="image/*" />
+          </label>
+          <label>
+            產品名稱
+            <input type="text" id="newProductName" placeholder="例如：草莓大福" required />
+          </label>
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" data-close-modal="addProductModal">取消</button>
+            <button type="submit" class="btn btn-primary">加入設備清單</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 匯出 / 匯入 Modal -->
+  <div id="exportModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+    <div class="modal-backdrop" data-close-modal="exportModal"></div>
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3 id="exportModalTitle">📋 匯出文字清單與資料備份</h3>
+        <button type="button" class="icon-close" data-close-modal="exportModal" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="export-section">
+          <div class="export-section-head">
+            <h4>📝 純文字盤點報告（含每台機器數量與領取順序）</h4>
+            <button type="button" id="copyTextReportBtn" class="btn btn-primary btn-sm">複製文字報告</button>
+          </div>
+          <textarea id="textReportArea" rows="8" readonly></textarea>
+        </div>
+
+        <div class="export-section">
+          <div class="export-section-head">
+            <h4>💾 JSON 完整備份 / 跨裝置轉移</h4>
+            <div class="manage-bulk-btns">
+              <button type="button" id="downloadJsonBtn" class="btn btn-secondary btn-sm">下載 JSON</button>
+              <button type="button" id="copyJsonBtn" class="btn btn-outline btn-sm">複製 JSON</button>
+            </div>
+          </div>
+          <textarea id="jsonBackupArea" rows="6" placeholder="貼上先前備份的 JSON 內容後點擊「匯入還原」..."></textarea>
+          <div class="import-actions">
+            <label class="btn btn-outline btn-sm file-upload-label">
+              從檔案匯入 JSON
+              <input type="file" id="importFileInput" accept=".json,application/json" hidden />
+            </label>
+            <button type="button" id="importJsonBtn" class="btn btn-primary btn-sm">匯入貼上的 JSON 還原</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 通知 -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
