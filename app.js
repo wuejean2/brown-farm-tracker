@@ -97,8 +97,12 @@
     defaultMachines.forEach(function (def) {
       if (byId[def.id]) {
         var existing = cloneDeep(byId[def.id]);
-        if (def.image && !existing.image) {
-          existing.image = def.image;
+        existing.image = def.image || '';
+        if (def.id === 'food_stall' && existing.name === '小販') {
+          existing.name = def.name;
+        }
+        if (def.unlockLevel) {
+          existing.unlockLevel = def.unlockLevel;
         }
         var defProdById = {};
         var defProdByName = {};
@@ -109,8 +113,8 @@
         if (Array.isArray(existing.products)) {
           existing.products = existing.products.map(function (ep) {
             var matched = defProdById[ep.id] || defProdByName[ep.name];
-            if (matched && matched.image && !ep.image) {
-              ep.image = matched.image;
+            if (matched) {
+              ep.image = matched.image || '';
             }
             return ep;
           });

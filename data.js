@@ -70,8 +70,8 @@
     },
     {
       id: 'food_stall',
-      name: '小販',
-      unlockLevel: 7,
+      name: '路邊攤',
+      unlockLevel: 9,
       icon: '🌭',
       image: 'assets/food_cart_icon.png',
       category: '初階餐飲',
@@ -86,17 +86,16 @@
     {
       id: 'taiwan_stall',
       name: '台灣路邊攤',
-      unlockLevel: 12,
+      unlockLevel: 37,
       icon: '🍢',
-      image: 'assets/snack_bar_icon.png',
       category: '初階餐飲',
       color: '#F97316',
       products: [
-        { id: 'roasted_sweet_potato', name: '烤地瓜', icon: '🍠' },
-        { id: 'bacon_egg', name: '培根煎蛋', icon: '🍳' },
-        { id: 'pork_skewer', name: '里肌烤肉串', icon: '🍢' },
+        { id: 'stinky_tofu', name: '臭豆腐', icon: '🍱' },
+        { id: 'pepper_bun', name: '胡椒餅', icon: '🥐' },
         { id: 'meatball', name: '肉圓', icon: '🥟' },
-        { id: 'stinky_tofu', name: '臭豆腐', icon: '🍱' }
+        { id: 'zongzi', name: '粽子', icon: '🍙' },
+        { id: 'rice_cake', name: '年糕', icon: '🍡' }
       ]
     },
     {
@@ -258,6 +257,7 @@
       name: '拉麵店',
       unlockLevel: 31,
       icon: '🍜',
+      image: 'assets/snack_bar_icon.png',
       category: '各國料理',
       color: '#D97706',
       products: [
